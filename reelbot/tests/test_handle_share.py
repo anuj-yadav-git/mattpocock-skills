@@ -53,9 +53,9 @@ def test_handle_share_downloads_multiple_repositories_in_first_mention_order_one
     ]
     assert events == [
         ("lookup", "alpha/one"),
-        ("clone", "https://github.com/alpha/one", str(tmp_path / "one")),
+        ("clone", "https://github.com/alpha/one", str(tmp_path / "alpha_one")),
         ("lookup", "beta/two"),
-        ("clone", "https://github.com/beta/two", str(tmp_path / "two")),
+        ("clone", "https://github.com/beta/two", str(tmp_path / "beta_two")),
     ]
     assert summary_reply(outcomes) == "alpha/one: downloaded\nbeta/two: downloaded"
 
@@ -63,7 +63,7 @@ def test_handle_share_downloads_multiple_repositories_in_first_mention_order_one
 def test_handle_share_skips_a_repository_already_in_the_destination_and_lists_it(
     tmp_path,
 ):
-    (tmp_path / "two").mkdir()
+    (tmp_path / "beta_two").mkdir(parents=True)
     events = []
     lookup = RecordingRepositoryLookup({"alpha/one", "beta/two"}, events)
     cloner = RecordingRepositoryCloner(events)
@@ -78,7 +78,7 @@ def test_handle_share_skips_a_repository_already_in_the_destination_and_lists_it
         RepositoryOutcome(mention="beta/two", status=OutcomeStatus.SKIPPED),
     ]
     assert cloner.calls == [
-        ("https://github.com/alpha/one", str(tmp_path / "one"))
+        ("https://github.com/alpha/one", str(tmp_path / "alpha_one"))
     ]
     assert summary_reply(outcomes) == "alpha/one: downloaded\nbeta/two: skipped"
 
@@ -100,7 +100,7 @@ def test_handle_share_reports_an_unresolvable_mention_as_unresolved_and_download
         RepositoryOutcome(mention="alpha/one", status=OutcomeStatus.DOWNLOADED),
     ]
     assert cloner.calls == [
-        ("https://github.com/alpha/one", str(tmp_path / "one"))
+        ("https://github.com/alpha/one", str(tmp_path / "alpha_one"))
     ]
     assert summary_reply(outcomes) == "missing/project: unresolved\nalpha/one: downloaded"
 
@@ -182,11 +182,11 @@ def test_concurrent_handle_share_calls_do_not_interleave_repositories(tmp_path):
     }
     assert events == [
         ("lookup", "alpha/one"),
-        ("clone", "https://github.com/alpha/one", str(tmp_path / "one")),
+        ("clone", "https://github.com/alpha/one", str(tmp_path / "alpha_one")),
         ("lookup", "alpha/two"),
-        ("clone", "https://github.com/alpha/two", str(tmp_path / "two")),
+        ("clone", "https://github.com/alpha/two", str(tmp_path / "alpha_two")),
         ("lookup", "beta/three"),
-        ("clone", "https://github.com/beta/three", str(tmp_path / "three")),
+        ("clone", "https://github.com/beta/three", str(tmp_path / "beta_three")),
         ("lookup", "beta/four"),
-        ("clone", "https://github.com/beta/four", str(tmp_path / "four")),
+        ("clone", "https://github.com/beta/four", str(tmp_path / "beta_four")),
     ]
