@@ -1,3 +1,5 @@
 {
-  "destination": "/path/to/your/repositories"
+  "destination": "/path/to/your/repositories",
+  "bot_handle": "your_bot_username",
+  "bot_password": "your_bot_password"
 }

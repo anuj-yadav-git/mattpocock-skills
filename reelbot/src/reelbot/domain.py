@@ -13,6 +13,12 @@ class Share:
     onscreen_text: str = ""
 
 
+class ShareReceiver(Protocol):
+    """Adapter for receiving Shares sent to the Bot's DM."""
+
+    def receive_shares(self) -> list[Share]: ...
+
+
 class RepositoryLookup(Protocol):
     """Adapter for checking whether a GitHub repository full name exists."""
 
