@@ -1,8 +1,8 @@
-from reelbot.domain import RepoLookup
+from reelbot.domain import RepositoryLookup
 
 
-def resolve_mention(mention: str, repo_lookup: RepoLookup) -> str | None:
-    """Resolve a repo full name mention to a GitHub repository, or None if unresolvable."""
-    if repo_lookup.is_repo(mention):
+def resolve_mention(mention: str, lookup: RepositoryLookup) -> str | None:
+    """Resolve a repository full name mention to a repository, or None if unresolvable."""
+    if lookup.is_repository(mention):
         return mention
     return None

@@ -1,18 +1,11 @@
 from dataclasses import dataclass
+from enum import StrEnum
 from typing import Protocol
 
 
 @dataclass(frozen=True)
-class DmShare:
-    """A Reel with its media + caption, as delivered by a DM share."""
-
-    media_url: str
-    caption: str
-
-
-@dataclass(frozen=True)
 class Share:
-    """A Share (a Reel with its media + caption)."""
+    """A Reel sent to the Bot via DM, with the text we extract mentions from."""
 
     media_url: str
     caption: str
@@ -20,21 +13,29 @@ class Share:
     onscreen_text: str = ""
 
 
-class RepoLookup(Protocol):
-    """Adapter for checking whether a GitHub repo full name exists."""
+class RepositoryLookup(Protocol):
+    """Adapter for checking whether a GitHub repository full name exists."""
 
-    def is_repo(self, full_name: str) -> bool: ...
+    def is_repository(self, full_name: str) -> bool: ...
 
 
-class RepoCloner(Protocol):
+class RepositoryCloner(Protocol):
     """Adapter for cloning a GitHub repository into a target directory."""
 
-    def clone(self, repo_url: str, target_dir: str) -> None: ...
+    def clone(self, repository_url: str, target_dir: str) -> None: ...
+
+
+class OutcomeStatus(StrEnum):
+    """The result of processing one repository mention from a Share."""
+
+    DOWNLOADED = "downloaded"
+    SKIPPED = "skipped"
+    UNRESOLVED = "unresolved"
 
 
 @dataclass(frozen=True)
-class RepoOutcome:
-    """The result of processing one resolved repo from a Share."""
+class RepositoryOutcome:
+    """The result of processing one repository mention from a Share."""
 
     mention: str
-    status: str
+    status: OutcomeStatus

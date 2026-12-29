@@ -1,7 +1,6 @@
-from reelbot.domain import RepoOutcome
+from reelbot.domain import RepositoryOutcome
 
 
-def summary_reply(outcomes: list[RepoOutcome]) -> str:
-    """Produce the DM reply summary from the repo outcomes."""
-    lines = [f"{outcome.mention}: {outcome.status}" for outcome in outcomes]
-    return "\n".join(lines)
+def summary_reply(outcomes: list[RepositoryOutcome]) -> str:
+    """Produce the DM reply summary from the repository outcomes."""
+    return "\n".join(f"{outcome.mention}: {outcome.status}" for outcome in outcomes)
