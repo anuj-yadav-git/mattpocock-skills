@@ -25,6 +25,12 @@ class RepositoryCloner(Protocol):
     def clone(self, repository_url: str, target_dir: str) -> None: ...
 
 
+class ReplySender(Protocol):
+    """Adapter for sending a reply message to the user's DM."""
+
+    def send(self, text: str) -> None: ...
+
+
 class OutcomeStatus(StrEnum):
     """The result of processing one repository mention from a Share."""
 
