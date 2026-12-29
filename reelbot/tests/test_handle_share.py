@@ -78,3 +78,25 @@ def test_handle_share_skips_a_repository_already_in_the_destination_and_lists_it
         ("https://github.com/alpha/one", str(tmp_path / "one"))
     ]
     assert summary_reply(outcomes) == "alpha/one: downloaded\nbeta/two: skipped"
+
+
+def test_handle_share_reports_an_unresolvable_mention_and_downloads_the_other(
+    tmp_path,
+):
+    events = []
+    lookup = RecordingRepositoryLookup({"alpha/one"}, events)
+    cloner = RecordingRepositoryCloner(events)
+    share = _share_with_mentions(
+        "github.com/missing/repo", "github.com/alpha/one"
+    )
+
+    outcomes = handle_share(share, str(tmp_path), lookup, cloner)
+
+    assert outcomes == [
+        RepositoryOutcome(mention="missing/repo", status=OutcomeStatus.UNRESOLVED),
+        RepositoryOutcome(mention="alpha/one", status=OutcomeStatus.DOWNLOADED),
+    ]
+    assert cloner.calls == [
+        ("https://github.com/alpha/one", str(tmp_path / "one"))
+    ]
+    assert summary_reply(outcomes) == "missing/repo: unresolved\nalpha/one: downloaded"

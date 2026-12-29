@@ -1,4 +1,5 @@
 from reelbot.domain import (
+    OutcomeStatus,
     RepositoryCloner,
     RepositoryLookup,
     RepositoryOutcome,
@@ -24,6 +25,9 @@ def handle_share(
     for mention in extract_mentions(share):
         repository = resolve_mention(mention, lookup)
         if repository is None:
+            outcomes.append(
+                RepositoryOutcome(mention=mention, status=OutcomeStatus.UNRESOLVED)
+            )
             continue
         status = download_repository(repository, destination, clone)
         outcomes.append(RepositoryOutcome(mention=mention, status=status))
