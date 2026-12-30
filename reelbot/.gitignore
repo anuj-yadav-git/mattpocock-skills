@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 config.json
 manual_shares.json
+*.egg-info/

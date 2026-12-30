@@ -83,7 +83,7 @@ def test_handle_share_skips_a_repository_already_in_the_destination_and_lists_it
     assert summary_reply(outcomes) == "alpha/one: downloaded\nbeta/two: skipped"
 
 
-def test_handle_share_reports_an_unresolvable_mention_as_unresolved_and_downloads_the_resolved_repository(
+def test_handle_share_reports_an_unresolvable_mention_and_downloads_the_resolved_repository(
     tmp_path,
 ):
     events = []
