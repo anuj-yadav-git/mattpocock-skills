@@ -1,0 +1,9 @@
+[
+  {
+    "media_url": "https://example.com/reel.mp4",
+    "caption": "github.com/example/repo"
+  },
+  {
+    "media_url": "https://example.com/screenshot.png"
+  }
+]
